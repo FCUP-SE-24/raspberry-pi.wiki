@@ -10,13 +10,13 @@ Este projeto utiliza um Raspberry Pi como microcomputador para interagir com Ard
 
 ## Índice 
 
-- [Servidor Raspberry Pi](#servidor-raspberry-pi-(rpicommunications.py))
+- [Servidor Raspberry Pi](#servidor-raspberry-pi)
 - [Database Initialization](#database-initialization)
 - [Requirements](#requirements)
 
-## Servidor Raspberry Pi (rpicommunications.py)
+## Servidor Raspberry Pi 
 
-Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
+Este é o servidor que corre no Raspberry Pi. Presente no script `rpicommunications.py`. Ele é responsável por:
 
 - Gerenciar a comunicação entre o Raspberry Pi e os Arduinos.
 - Interagir com a base de dados.
