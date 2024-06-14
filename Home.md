@@ -8,9 +8,13 @@ Este projeto utiliza um Raspberry Pi como microcomputador para interagir com Ard
 2. **Database Initialization (database_init)**
 3. **Requirements (requirements.txt)**
 
-## Estrutura do Repositório
+## Índice 
 
-### `rpicommunications.py`
+- [Servidor Raspberry Pi](#servidor-raspberry-pi-(rpicommunications.py))
+- [Database Initialization](#database-initialization)
+- [Requirements](#requirements)
+
+## Servidor Raspberry Pi (rpicommunications.py)
 
 Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 
@@ -281,6 +285,56 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 ## Manipulador de Conexão Arduino
 
 **Descrição**: Lida com conexões de entrada de dispositivos Arduino, garantindo que eles sejam registrados e acompanhados no banco de dados local. Mantém um dicionário de conexões de socket ativas para comunicação com os Arduinos.
+
+
+## Database Initialization
+
+## Criação e Reset da Base de Dados SQLite3
+
+Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma nova base de dados SQLite chamada `database.db`. Ele define quatro tabelas principais: `Users`, `Bowls`, `UserBowls` e `arduinos_animal`, cada uma com suas respectivas colunas e restrições de chave estrangeira.
+
+### Estrutura da Base de Dados
+
+1. **Tabela `Users`:**
+   - **`user_id`**: Chave primária (Primary Key) do tipo VARCHAR(250), usada para identificar usuários.
+
+2. **Tabela `Bowls`:**
+   - **`animal_name`**: Chave primária do tipo VARCHAR(50), identifica as tigelas.
+   - **`daily_dose`**: Armazena a dose diária em INTEGER.
+   - **`bowl_weight`**: Peso da tigela em FLOAT.
+   - **`food_dispensed`**: Quantidade de comida dispensada em INTEGER.
+   - **`last_food`**: Último alimento fornecido em VARCHAR(250).
+
+3. **Tabela `UserBowls`:**
+   - **`user_id`**: Chave estrangeira (Foreign Key) referenciando `Users(user_id)`.
+   - **`animal_name`**: Chave estrangeira referenciando `Bowls(animal_name)`.
+   - Chave primária composta por (`user_id`, `animal_name`).
+
+4. **Tabela `arduinos_animal`:**
+   - **`arduino_id`**: Chave primária do tipo VARCHAR(250), identifica os Arduinos.
+   - **`animal_name`**: Chave estrangeira referenciando `Bowls(animal_name)`.
+
+### Funcionamento do Script
+
+1. **Conexão com a Base de Dados:**
+   - O script se conecta ao banco de dados SQLite `database.db` usando `sqlite3.connect()`.
+
+2. **Drop de Tabelas Existentes:**
+   - Antes de criar as novas tabelas, o script verifica se tabelas anteriores existem e, se sim, as descarta usando `DROP TABLE IF EXISTS`.
+
+3. **Criação das Tabelas:**
+   - São criadas as tabelas `Users`, `Bowls`, `UserBowls` e `arduinos_animal` com a estrutura definida usando `CREATE TABLE`.
+
+4. **Commit e Fechamento da Conexão:**
+   - Após definir todas as tabelas, as alterações são confirmadas com `conn.commit()` e a conexão é fechada usando `conn.close()`.
+
+### Uso Recomendado
+
+- **Execução:** Execute este script uma vez para inicializar a base de dados ou sempre que precisar recriar as tabelas.
+- **Modificações:** Modifique a estrutura das tabelas conforme necessário antes de executar o script para refletir alterações no esquema de dados.
+
+
+
 
 #### Configuração e Execução
 
