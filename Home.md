@@ -289,9 +289,22 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 ## Database Initialization
 
-## Criação e Reset da Base de Dados SQLite3
-
 Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma nova base de dados SQLite chamada `database.db`. Ele define quatro tabelas principais: `Users`, `Bowls`, `UserBowls` e `arduinos_animal`, cada uma com suas respectivas colunas e restrições de chave estrangeira.
+
+# Índice database_init.py
+
+1. [Estrutura da Base de Dados](#estrutura-da-base-de-dados)
+   - 2.1 [Tabela `Users`](#tabela-users)
+   - 2.2 [Tabela `Bowls`](#tabela-bowls)
+   - 2.3 [Tabela `UserBowls`](#tabela-userbowls)
+   - 2.4 [Tabela `arduinos_animal`](#tabela-arduinos_animal)
+2. [Funcionamento do Script](#funcionamento-do-script)
+   - 3.1 [Conexão com a Base de Dados](#conexão-com-a-base-de-dados)
+   - 3.2 [Drop de Tabelas Existentes](#drop-de-tabelas-existentes)
+   - 3.3 [Criação das Tabelas](#criação-das-tabelas)
+   - 3.4 [Commit e Fechamento da Conexão](#commit-e-fechamento-da-conexão)
+3. [Uso Recomendado](#uso-recomendado)
+
 
 ### Estrutura da Base de Dados
 
@@ -330,8 +343,7 @@ Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma no
 
 ### Uso Recomendado
 
-- **Execução:** Execute este script uma vez para inicializar a base de dados ou sempre que precisar recriar as tabelas.
-- **Modificações:** Modifique a estrutura das tabelas conforme necessário antes de executar o script para refletir alterações no esquema de dados.
+- **Execução:** Executar este script uma vez para inicializar a base de dados ou sempre que for preciso recriar as tabelas.
 
 
 
