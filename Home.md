@@ -21,7 +21,10 @@ Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 ## Índice rpicommunications.py
 
 - [Frameworks e Bibliotecas Utilizadas](#frameworks-e-bibliotecas-utilizadas)
+  - [Frameworks](#frameworks)
+  - [Bibliotecas](#bibliotecas)
 - [Configuração do Servidor](#configuração-do-servidor)
+- [Variáveis Globais](#variáveis-globais)
 - [Endpoints](#endpoints)
   - [GET /get_bowls_list](#get-get_bowls_list)
   - [GET /get_arduino_count](#get-get_arduino_count)
@@ -68,6 +71,14 @@ Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 - **Porta**: 5000
 
 O servidor estabelece comunicação via socket para lidar com conexões com dispositivos Arduino.
+
+## Variáveis Globais
+
+- **urlserver**: URL do servidor na nuvem, usada para enviar e receber dados.
+- **urlrpi**: URL do servidor Raspberry Pi local, usada para comunicação interna.
+- **lastMotorState**: Armazena o estado mais recente do motor (ligado ou desligado).
+- **lastWeightState**: Armazena o estado mais recente do peso da tigela.
+- **sockets_dic**: Dicionário que armazena conexões de socket ativas com os dispositivos Arduino.
 
 ## Endpoints
 
@@ -230,7 +241,7 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 Para configurar e executar o servidor no Raspberry Pi, siga os seguintes passos:
 
-1. **Fazer o download do repositório:**:
+1. **Fazer o download do repositório:**
     Fazer o download do repositório, descomprimir o mesmo e entrar dentro da pasta onde se encontram os ficheiros.
 
 2. **Instalar Dependências**:
