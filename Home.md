@@ -18,7 +18,7 @@ Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 - Interagir com a base de dados.
 - Facilitar a comunicação entre o servidor da Cloud e os Arduinos.
 
-## Índice
+## Índice rpicommunications.py
 
 - [Frameworks e Bibliotecas Utilizadas](#frameworks-e-bibliotecas-utilizadas)
 - [Configuração do Servidor](#configuração-do-servidor)
@@ -230,11 +230,8 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 Para configurar e executar o servidor no Raspberry Pi, siga os seguintes passos:
 
-1. **Clonar o Repositório**:
-    ```bash
-    git clone https://github.com/seu_usuario/seu_repositorio.git
-    cd seu_repositorio
-    ```
+1. **Fazer o download do repositório:**:
+    Fazer o download do repositório, descomprimir o mesmo e entrar dentro da pasta onde se encontram os ficheiros.
 
 2. **Instalar Dependências**:
     ```bash
