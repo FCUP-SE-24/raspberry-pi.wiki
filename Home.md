@@ -367,6 +367,9 @@ Para instalar e executar o servidor no Raspberry Pi, siga os seguintes passos:
 2. **Instalar Dependências**:
     ```bash
     pip install -r requirements.txt
+    pip install pysqlite3 
+    pip install requests
+    pip install Flask-RESTful
     ```
 
 3. **Inicializar a Base de Dados**:
