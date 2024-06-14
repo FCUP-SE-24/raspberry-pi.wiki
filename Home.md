@@ -290,7 +290,7 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 ## Database Initialization
 
-Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma nova base de dados SQLite chamada `database.db`. Ele define quatro tabelas principais: `Users`, `Bowls`, `UserBowls` e `arduinos_animal`, cada uma com suas respectivas colunas e restrições de chave estrangeira.
+Este script (database_init.py) em Python utiliza o módulo `sqlite3` para criar e configurar uma nova base de dados SQLite chamada `database.db`. Ele define quatro tabelas principais: `Users`, `Bowls`, `UserBowls` e `arduinos_animal`, cada uma com suas respectivas colunas e restrições de chave estrangeira.
 
 # Índice database_init.py
 
@@ -346,7 +346,15 @@ Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma no
 
 - **Execução:** Executar este script uma vez para inicializar a base de dados ou sempre que for preciso recriar as tabelas.
 
+## Requirements
 
+Este arquivo (requirements.txt) lista as bibliotecas Python necessárias para executar o sistema. O arquivo atual não está atualizado e pode ser necessário instalar outras bibliotecas além das listadas aqui.
+
+- **python-socketio**: Biblioteca para comunicação via socket em Python.
+- **flask**: Framework web para construção de APIs e aplicações web em Python.
+- **flask-socketio**: Extensão do Flask para comunicação bidirecional em tempo real entre clientes e servidor através de WebSockets.
+
+Para garantir que o sistema funcione corretamente, pode ser necessário instalar outras dependências além das listadas neste arquivo. Recomenda-se verificar e instalar quaisquer outras bibliotecas necessárias conforme especificações adicionais do sistema ou do ambiente de desenvolvimento.
 
 
 ## Instalação e Execução
