@@ -20,7 +20,7 @@ Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 
 ## Índice
 
-- [Frameworks e Bibliotecas Utilizadas](#frameworks-e-bibliotecas-utilizadasr)
+- [Frameworks e Bibliotecas Utilizadas](#frameworks-e-bibliotecas-utilizadas)
 - [Configuração do Servidor](#configuração-do-servidor)
 - [Endpoints](#endpoints)
   - [GET /get_bowls_list](#get-get_bowls_list)
