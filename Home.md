@@ -13,6 +13,7 @@ Este projeto utiliza um Raspberry Pi como microcomputador para interagir com Ard
 - [Servidor Raspberry Pi](#servidor-raspberry-pi)
 - [Database Initialization](#database-initialization)
 - [Requirements](#requirements)
+- [Instalação e Execução](#instalação-e-execução)
 
 ## Servidor Raspberry Pi 
 
@@ -348,9 +349,9 @@ Este script em Python utiliza o módulo `sqlite3` para criar e configurar uma no
 
 
 
-#### Configuração e Execução
+## Instalação e Execução
 
-Para configurar e executar o servidor no Raspberry Pi, siga os seguintes passos:
+Para instalar e executar o servidor no Raspberry Pi, siga os seguintes passos:
 
 1. **Fazer o download do repositório:**
     Fazer o download do repositório, descomprimir o mesmo e entrar dentro da pasta onde se encontram os ficheiros.
