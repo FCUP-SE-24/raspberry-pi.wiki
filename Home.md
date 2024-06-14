@@ -58,7 +58,7 @@ Este é o servidor que corre no Raspberry Pi. Ele é responsável por:
 - **Flask-RESTful**: Usado para a construção da API RESTful.
 
 ### Bibliotecas
-- **requests**: Utilizada para fazer requisições HTTP ao servidor em nuvem.
+- **requests**: Utilizada para fazer requisições HTTP ao servidor na Cloud.
 - **sqlite3**: Usada para interação com o banco de dados SQLite.
 - **threading**: Utilizada para gerenciar tarefas em segundo plano.
 - **time**: Usada para manipulação de horários e intervalos de tempo.
@@ -74,7 +74,7 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 ## Variáveis Globais
 
-- **urlserver**: URL do servidor na nuvem, usada para enviar e receber dados.
+- **urlserver**: URL do servidor na Cloud, usada para enviar e receber dados.
 - **urlrpi**: URL do servidor Raspberry Pi local, usada para comunicação interna.
 - **lastMotorState**: Armazena o estado mais recente do motor (ligado ou desligado).
 - **lastWeightState**: Armazena o estado mais recente do peso da tigela.
@@ -193,45 +193,90 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 **Descrição**: Faz requisições ao endpoint `/send_bowl` do servidor na Cloud para verificar se há uma nova tigelas a ser adicionada. Se houver, adiciona as tigelas ao banco de dados local.
 
+  - **GET** `/send_bowl` do servidor na Cloud:
+  - Recebe: `bowl_name`, `daily_goal`, `user_id`
+  - Envia: `/add_bowl` no servidor local (Raspberry Pi) se a tigela não existir
+
 ### send_bowls_list
 
 **Descrição**: Faz requisições ao endpoint `/send_bowls_list` do servidor na Cloud para verificar se há um pedido para enviar a lista de tigelas. Se houver, envia a lista de tigelas para o servidor na Cloud.
+
+  - **GET** `/send_bowls_list` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar a lista)
+  - Envia: `/get_bowls_list` no servidor local (Raspberry Pi) e, em seguida, envia a lista de tigelas para `/send_bowls_list` no servidor na Cloud
+
 
 ### send_daily_goal
 
 **Descrição**: Faz requisições ao endpoint `/send_daily_goal` do servidor na Cloud para verificar se há um pedido para enviar a dose diária. Se houver, envia a meta dose para o servidor na Cloud.
 
+  - **GET** `/send_daily_goal` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar a meta diária) e `bowl_name`
+  - Envia: `/get_daily_goal` no servidor local (Raspberry Pi) com `bowl_name` e, em seguida, envia a meta diária para `/send_daily_goal` no servidor na Cloud
+
 ### send_ard_num
 
 **Descrição**: Faz requisições ao endpoint `/send_arduinos_count` do servidor na Cloud para verificar se há um pedido para enviar a contagem de dispositivos Arduino conectados. Se houver, envia a contagem para o servidor na Cloud.
+
+  - **GET** `/send_arduinos_count` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar o número de Arduinos)
+  - Envia: `/get_arduino_count` no servidor local (Raspberry Pi) e, em seguida, envia o número de Arduinos para `/send_arduinos_count` no servidor na Cloud
 
 ### send_food_amount
 
 **Descrição**: Faz requisições ao endpoint `/send_food_amount` do servidor na Cloud para verificar se há um pedido para enviar a quantidade de comida dispensada. Se houver, envia a quantidade de comida dispensada para o servidor na Cloud.
 
+  - **GET** `/send_food_amount` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar a quantidade de comida) e `bowl_name`
+  - Envia: `/get_food_amount` no servidor local (Raspberry Pi) com `bowl_name` e, em seguida, envia a quantidade de comida para `/send_food_amount` no servidor na Cloud
+
 ### send_feeding_time
 
 **Descrição**: Faz requisições ao endpoint `/send_last_feeding_time` do servidor na Cloud para verificar se há um pedido para enviar o último horário de alimentação. Se houver, envia o horário para o servidor na Cloud.
+
+  - **GET** `/send_last_feeding_time` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar o último horário de alimentação) e `bowl_name`
+  - Envia: `/get_last_feeding_time` no servidor local (Raspberry Pi) com `bowl_name` e, em seguida, envia o último horário de alimentação para `/send_last_feeding_time` no servidor na Cloud
 
 ### get_set_daily_goal
 
 **Descrição**: Faz requisições ao endpoint `/rpi_set_daily_goal` do servidor na Cloud para verificar se há um pedido para definir a dose diária. Se houver, define a dose diária no banco de dados local.
 
+  - **GET** `/rpi_set_daily_goal` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve configurar a meta diária), `bowl_name`, `daily_goal`
+  - Envia: `/set_daily_goal` no servidor local (Raspberry Pi) com `bowl_name` e `daily_goal` e, em seguida, confirma a ação para `/rpi_set_daily_goal` no servidor na Cloud
+
 ### get_set_feeding_time
 
 **Descrição**: Faz requisições ao endpoint `/rpi_set_feeding_time` do servidor na Cloud para verificar se há um pedido para definir o horário de alimentação. Se houver, define o horário de alimentação no banco de dados local.
+
+  - **GET** `/rpi_set_feeding_time` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve configurar o horário de alimentação), `bowl_name`, `feeding_time`
+  - Envia: `/set_feeding_time` no servidor local (Raspberry Pi) com `bowl_name` e `feeding_time` e, em seguida, confirma a ação para `/rpi_set_feeding_time` no servidor na Cloud
 
 ### send_bowl_weight
 
 **Descrição**: Faz requisições ao endpoint `/send_bowl_weight` do servidor na Cloud para verificar se há um pedido para enviar o peso da tigela. Se houver, envia o peso da tigela para o servidor na Cloud.
 
+  - **GET** `/send_bowl_weight` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar o peso da tigela) e `bowl_name`
+  - Envia: Calcula o peso atual da tigela subtraindo o peso base armazenado do peso recebido do Arduino e, em seguida, envia o peso calculado para `/send_bowl_weight` no servidor na Cloud
+
 ### reset_scale
 
 **Descrição**: Faz requisições ao endpoint `/send_reset_bowl` do servidor na Cloud para verificar se há um pedido para redefinir a balança. Se houver, envia um pedido ao Arduino via socket com o comando reset_Scale e atualiza a base de dados o valor retornado pelo arduino.
 
+  - **GET** `/send_reset_bowl` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve resetar a balança) e `bowl_name`
+  - Envia: Envia um comando de resetar a balança para o Arduino e atualiza o peso da tigela no banco de dados local e, em seguida, confirma a ação para `/send_reset_bowl` no servidor na Cloud
+
 ### send_motor_info
 
 **Descrição**: Faz requisições ao endpoint `/send_control_motor` do servidor na Cloud para verificar se há um pedido para controlar o motor. Se houver, envia o comando correspondente ao motor para o Arduino.
+
+  - **GET** `/send_control_motor` do servidor na Cloud:
+  - Recebe: `message` (indicando se deve enviar o comando do motor), `bowl_name`, `motor_state`
+  - Envia: Envia o comando apropriado (`activate_motor` ou `deactivate_motor`) para o Arduino e, em seguida, confirma a ação para `/send_control_motor` no servidor na Cloud
 
 ## Manipulador de Conexão Arduino
 
