@@ -226,3 +226,27 @@ O servidor estabelece comunicação via socket para lidar com conexões com disp
 
 **Descrição**: Lida com conexões de entrada de dispositivos Arduino, garantindo que eles sejam registrados e acompanhados no banco de dados local. Mantém um dicionário de conexões de socket ativas para comunicação com os Arduinos.
 
+#### Configuração e Execução
+
+Para configurar e executar o servidor no Raspberry Pi, siga os seguintes passos:
+
+1. **Clonar o Repositório**:
+    ```bash
+    git clone https://github.com/seu_usuario/seu_repositorio.git
+    cd seu_repositorio
+    ```
+
+2. **Instalar Dependências**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+3. **Inicializar a Base de Dados**:
+    ```bash
+    python database_init.py
+    ```
+
+4. **Iniciar o Servidor**:
+    ```bash
+    python rpicommunications.py
+    ```
